@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ genre.name }} Movies</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+<div class="container mt-4">
+
+    <h2>{{ genre.name }} Movies</h2>
+
+    <a href="{% url 'home_url' %}" class="btn btn-secondary mb-3">← Back to All Movies</a>
+
+    <div class="row">
+        {% for m in movies %}
+        <div class="col-md-3 mb-4">
+            <div class="card bg-dark text-white">
+                {% if m.poster %}
+                    <img src="{{ m.poster.url }}" class="card-img-top">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x350" class="card-img-top">
+                {% endif %}
+                <div class="card-body">
+                    <h5>{{ m.Title }}</h5>
+                    <p><strong>Year:</strong> {{ m.release_year }}</p>
+                    <p><strong>Genre:</strong> {{ m.genre.name }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>No movies in this category.</p>
+        {% endfor %}
+    </div>
+</div>
+</body>
+</html>

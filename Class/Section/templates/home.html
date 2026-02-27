@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaHub | Discover Movies</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-red: #e50914;
+            --light-bg: #ffffff;
+            --ui-gray: #f8f9fa;
+            --text-main: #12141d;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Light */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-red) !important;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Section - Clean Light Gradient */
+        .hero-section {
+            height: 50vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-section h1 {
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        /* Category Buttons */
+        .btn-genre {
+            border-radius: 50px;
+            padding: 8px 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid #e0e0e0;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        .btn-genre:hover {
+            background-color: var(--primary-red);
+            border-color: var(--primary-red);
+            color: white;
+        }
+
+        /* Movie Card Styling */
+        .movie-card {
+            border: 1px solid #eee;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-color: transparent;
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .movie-card img {
+            height: 380px;
+            object-fit: cover;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+        
+        .movie-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .genre-badge {
+            background-color: var(--ui-gray);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .btn-view {
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-view:hover {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">CINEMAHUB</a>
+       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold" href="{% url 'admins_url' %}">
+                        Admin Panel
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+        
+    </div>
+</nav>
+
+<div class="hero-section">
+    <div class="container">
+        <h1 class="display-4">Discover Your Next Story</h1>
+        <p class="lead text-muted">Browse through the most curated collection of cinema.</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-4">
+            <h3 class="section-title m-0">Now Showing</h3>
+        </div>
+        <div class="col-md-8 text-md-end mt-3 mt-md-0">
+            {% for g in genres %}
+                <a href="{% url 'catagory_url' g.id %}" class="btn btn-genre me-2 mb-2">
+                    {{ g.name }}
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row">
+        {% for m in call %}
+        <div class="col-xl-3 col-lg-4 col-md-6 mb-5">
+            <div class="card movie-card h-100">
+                <div class="image-container">
+                    {% if m.poster %}
+                        <img src="{{ m.poster.url }}" class="card-img-top" alt="{{ m.Title }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x450?text=No+Poster" class="card-img-top">
+                    {% endif %}
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                    <div class="mb-2 d-flex align-items-center justify-content-between">
+                        <span class="genre-badge">{{ m.genre.name }}</span>
+                        <span class="small text-muted fw-bold">{{ m.year }}</span>
+                    </div>
+                    
+                    <h5 class="card-title text-truncate">{{ m.Title }}</h5>
+
+                    <p class="card-text small text-muted flex-grow-1">
+                        {{ m.description|truncatewords:10 }}
+                    </p>
+
+                    <a href="{% url 'movie_detail_url' m.id %}" class="btn btn-view w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <div class="p-5 bg-light rounded-4">
+                <p class="text-muted m-0">No movies found in the collection.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
